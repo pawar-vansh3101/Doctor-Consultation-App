@@ -1,0 +1,175 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  getDoctors,
+  getAppointments,
+} from "../services/api";
+
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
+import Avatar from "@mui/material/Avatar";
+import Paper from "@mui/material/Paper";
+
+import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
+import EventAvailableIcon from "@mui/icons-material/EventAvailable";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+
+export default function Home() {
+  const [doctors, setDoctors] = useState([]);
+  const [appointments, setAppointments] = useState([]);
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      const docRes = await getDoctors();
+      const appRes = await getAppointments();
+
+      console.log("Doctors:", docRes.data);
+      console.log("Appointments:", appRes.data);
+
+      setDoctors(docRes.data || []);
+      setAppointments(appRes.data || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const stats = [
+    {
+      title: "Doctors",
+      value: doctors.length,
+      color: "#1976d2",
+    },
+    {
+      title: "Appointments",
+      value: appointments.length,
+      color: "#2e7d32",
+    },
+    {
+      title: "Status",
+      value: "Active",
+      color: "#9c27b0",
+    },
+  ];
+
+  return (
+    <Box>
+      {/* HERO */}
+
+      <Paper
+        elevation={0}
+        sx={{
+          p: 4,
+          mb: 4,
+          borderRadius: 5,
+          background:
+            "linear-gradient(135deg,#1976d2,#42a5f5)",
+          color: "white",
+        }}
+      >
+        <Typography
+          variant="h4"
+          fontWeight="bold"
+        >
+          Welcome to MedCare Portal 👋
+        </Typography>
+
+        <Typography sx={{ mt: 1 }}>
+          Manage doctors and appointments
+          from one place.
+        </Typography>
+      </Paper>
+
+      {/* STATS */}
+
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            md: "repeat(3, 1fr)",
+          },
+          gap: 3,
+        }}
+      >
+        {stats.map((item, index) => (
+          <Card
+            key={index}
+            sx={{
+              borderRadius: 4,
+              transition: "0.3s",
+              "&:hover": {
+                transform: "translateY(-6px)",
+                boxShadow: 8,
+              },
+            }}
+          >
+            <CardContent>
+              <Avatar
+                sx={{
+                  bgcolor: item.color,
+                  mb: 2,
+                }}
+              >
+                {index + 1}
+              </Avatar>
+
+              <Typography color="text.secondary">
+                {item.title}
+              </Typography>
+
+              <Typography
+                variant="h4"
+                fontWeight="bold"
+              >
+                {item.value}
+              </Typography>
+            </CardContent>
+          </Card>
+        ))}
+      </Box>
+
+      {/* QUICK ACTIONS */}
+
+      <Paper
+        sx={{
+          mt: 5,
+          p: 3,
+          borderRadius: 4,
+        }}
+      >
+        <Typography
+          variant="h6"
+          gutterBottom
+        >
+          Quick Actions
+        </Typography>
+
+        <Button
+          component={Link}
+          to="/doctors"
+          variant="contained"
+          sx={{ mr: 2 }}
+        >
+          View Doctors
+        </Button>
+
+        <Button
+          component={Link}
+          to="/book"
+          variant="contained"
+          color="success"
+        >
+          Book Appointment
+        </Button>
+      </Paper>
+    </Box>
+  );
+}
+

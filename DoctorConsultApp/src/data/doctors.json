@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Sarah Johnson",
+    "specialization": "Cardiology",
+    "rating": 4.8,
+    "experience": "15 years",
+    "availableSlots": ["09:00 AM", "10:00 AM", "11:00 AM", "02:00 PM", "03:00 PM"],
+    "about": "Specializes in heart disease diagnosis and treatment."
+  },
+  {
+    "id": 2,
+    "name": "Dr. Michael Chen",
+    "specialization": "Dermatology",
+    "rating": 4.6,
+    "experience": "12 years",
+    "availableSlots": ["09:30 AM", "10:30 AM", "01:00 PM", "04:00 PM"],
+    "about": "Expert in skin conditions and cosmetic treatments."
+  },
+  {
+    "id": 3,
+    "name": "Dr. Emily Rodriguez",
+    "specialization": "Pediatrics",
+    "rating": 4.9,
+    "experience": "18 years",
+    "availableSlots": ["08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM"],
+    "about": "Dedicated to children's health and wellness."
+  },
+  {
+    "id": 4,
+    "name": "Dr. James Wilson",
+    "specialization": "Orthopedics",
+    "rating": 4.7,
+    "experience": "14 years",
+    "availableSlots": ["10:00 AM", "11:30 AM", "02:00 PM", "03:30 PM"],
+    "about": "Specializes in bone, joint, and muscle disorders."
+  },
+  {
+    "id": 5,
+    "name": "Dr. Priya Patel",
+    "specialization": "Neurology",
+    "rating": 4.5,
+    "experience": "10 years",
+    "availableSlots": ["09:00 AM", "10:00 AM", "02:00 PM", "04:00 PM"],
+    "about": "Expert in nervous system disorders and treatments."
+  },
+  {
+    "id": 6,
+    "name": "Dr. Robert Kim",
+    "specialization": "Ophthalmology",
+    "rating": 4.4,
+    "experience": "11 years",
+    "availableSlots": ["08:30 AM", "09:30 AM", "11:00 AM", "01:00 PM"],
+    "about": "Specializes in eye care and vision correction."
+  },
+  {
+    "id": 7,
+    "name": "Dr. Lisa Thompson",
+    "specialization": "Psychiatry",
+    "rating": 4.7,
+    "experience": "13 years",
+    "availableSlots": ["10:00 AM", "11:00 AM", "02:00 PM", "03:00 PM"],
+    "about": "Provides mental health counseling and treatment."
+  },
+  {
+    "id": 8,
+    "name": "Dr. David Martinez",
+    "specialization": "Dentistry",
+    "rating": 4.3,
+    "experience": "9 years",
+    "availableSlots": ["09:00 AM", "10:30 AM", "12:00 PM", "03:00 PM"],
+    "about": "Comprehensive dental care and oral health."
+  }
+]

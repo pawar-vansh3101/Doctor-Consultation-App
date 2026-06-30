@@ -1,0 +1,1 @@
+var fs=require(" \fs\'),p=\c:/Users/Admin/OneDrive/Documents/New folder 3 /DoctorConsultApp/src/screens/SuccessScreen.tsx\',c=fs.readFileSync(p,\utf8\'),i=c.indexOf(\function DetailRow\'),e=c.indexOf(\\n\nconst "styles\',i);if(i
